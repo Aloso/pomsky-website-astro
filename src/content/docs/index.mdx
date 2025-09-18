@@ -1,0 +1,65 @@
+---
+title: Pomsky
+description: Next Level Regular Expressions
+template: splash
+editUrl: false
+hero:
+  tagline: Next Level Regular Expressions
+  image:
+    file: ../../assets/favicon.svg
+  actions:
+    - text: Get Started
+      link: /docs/get-started/introduction
+      icon: right-arrow
+      variant: primary
+    - text: Playground
+      link: https://playground.pomsky-lang.org
+      icon: external
+      variant: secondary
+---
+
+import '../../styles/splash.css'
+import { Card, CardGrid } from '@astrojs/starlight/components'
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+
+<CardGrid>
+  <Card title="Saner Syntax" icon="seti:default">
+    Pomsky is designed to be easy to write and understand.
+  </Card>
+  <Card title="Instant Feedback" icon="seti:favicon">
+    Syntax highlighting, autocompletion, and diagnostics in VSCode.
+  </Card>
+  <Card title="Built-in Tests" icon="approve-check-circle">
+    Automated tests catch mistakes, and double as documentation.
+  </Card>
+  <Card title="Feature Rich" icon="rocket">
+    Pomsky has powerful features you won't find anywhere else.
+  </Card>
+  <Card title="Great Compatibility" icon="puzzle">
+    Pomsky is transpiled to normal RegExp's, so you can use it anywhere.
+  </Card>
+  <Card title="Optimized Output" icon="setting">
+    You can be confident that your expressions perform well.
+  </Card>
+</CardGrid>
+
+## Examples
+
+See at a glance what Pomsky looks like.
+
+<Tabs>
+  <TabItem label="Pomsky">
+
+    ```pomsky
+    'Hello' [space]+ ('world' | 'pomsky')
+    ```
+
+  </TabItem>
+  <TabItem label="Regex">
+
+    ```regexp
+    Hello\s+(?:world|pomsky)
+    ```
+
+  </TabItem>
+</Tabs>

@@ -1,0 +1,60 @@
+:root {
+  --sl-font: Inter, sans-serif;
+  --sl-font-mono: JetBrains Mono, Consolas, monospace;
+  font-size: 112.5%;
+}
+
+@media (max-width: 700px) {
+  :root {
+    font-size: 106.25%;
+  }
+}
+
+@media (max-width: 500px) {
+  :root {
+    font-size: 100%;
+  }
+}
+
+:root:not([data-has-sidebar]) {
+  --sl-content-width: 55rem;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent: #ff5500;
+  --sl-color-text-accent: #f75200;
+  --sl-color-accent-high: #c04000;
+  --sl-color-accent-low: #f4b73d;
+
+  --custom-code-bg: white;
+  --custom-code-border: #d9d9d9;
+  --custom-code-shadow: 0.06rem 0.06rem 0.2rem #00000020;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-accent: #ff5500;
+  --sl-color-accent-high: #f4b73d;
+
+  --custom-code-bg: #1e1e1e;
+  --custom-code-border: #2d2d2d;
+  --custom-code-shadow: 0.06rem 0.06rem 0.2rem #0000005b;
+}
+
+code.shiki {
+  background-color: var(--custom-code-bg);
+  border: 1px solid var(--custom-code-border);
+  box-shadow: var(--custom-code-shadow);
+}
+
+code.shiki span {
+  color: var(--light);
+}
+
+:root[data-theme='dark'] code.shiki span {
+  color: var(--dark);
+}
+
+blockquote {
+  border-left: 2px solid #ff5500;
+  font-size: 1.2rem;
+}
