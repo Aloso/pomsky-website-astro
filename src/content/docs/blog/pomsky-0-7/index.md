@@ -6,6 +6,10 @@ excerpt: >
   I just released Pomsky 0.7 with a new, much faster parser.<br/><br/>
 
   Pomsky is a portable, modern syntax for regular expressions. It has powerful features, such as variables, and a much more readable syntax. Check out the language tour to quickly get familiar with Pomsky, or the examples to see some real Pomsky expressions.
+
+  ***
+
+  [Continue reading](/blog/pomsky-0-7/)
 ---
 
 > I just released Pomsky 0.7 with a new, much faster parser.

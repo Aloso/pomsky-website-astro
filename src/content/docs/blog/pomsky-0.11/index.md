@@ -13,6 +13,10 @@ excerpt: >
   - Recursion to match recursive grammars in PCRE and Ruby
 
   - Much improved documentation
+
+  ***
+
+  [Continue reading](/blog/pomsky-0-11/)
 date: 2023-11-09T10:00:00Z
 ---
 

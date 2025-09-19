@@ -19,6 +19,10 @@ excerpt: >
   - New IDE capabilities for the VSCode extension
 
   - New installers, including an npm package
+
+  ***
+
+  [Continue reading](/blog/pomsky-0-12/)
 date: 2024-12-18T10:00:00Z
 ---
 

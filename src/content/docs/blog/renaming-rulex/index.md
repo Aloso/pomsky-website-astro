@@ -5,6 +5,10 @@ excerpt: >
   Hello world. This is not what I expected my first blog post to be, but here we are.
 
   I was recently contacted by a lawyer on behalf of Rulex, Inc., who claimed that I'm not allowed to use the name "Rulex" for my project, because they own a registered trademark for the name. This is disappointing because coming up with a good name that isn't already used is hard. Furthermore, their trademark is registered for software using Artificial Intelligence, so I'm pretty sure that I'm allowed to use it for a project that is unrelated to AI.
+
+  ***
+
+  [Continue reading](/blog/renaming-rulex/)
 date: 2022-07-01T13:06:32+00:00
 ---
 

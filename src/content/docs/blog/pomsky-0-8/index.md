@@ -11,6 +11,10 @@ excerpt: >
   - An optimization pass that tries to make the generated regex smaller
 
   - Many bugs were fixed
+
+  ***
+
+  [Continue reading](/blog/pomsky-0-8/)
 date: 2022-12-22T12:00:00
 ---
 

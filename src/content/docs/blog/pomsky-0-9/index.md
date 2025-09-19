@@ -5,6 +5,10 @@ excerpt: >
   With this release, we're celebrating 1000 stars on GitHub! This is an important milestone, so I would like to take this opportunity to thank everyone who has supported me along the way: My siblings who always cheer me up, my colleague who gave me legal advice, everyone from the Rust community who provided useful feedback to me, the people who sent me pull requests, reported bugs, proposed new features, or reported vulnerabilities, and DALL·E for designing our logo. Thank you!
 
   Pomsky has a Discord server now. Stop by if you have a question, want to help, or just want to chat with the maintainers (currently only me) or other users!
+
+  ***
+
+  [Continue reading](/blog/pomsky-0-9/)
 date: 2023-01-15T00:00:00
 ---
 

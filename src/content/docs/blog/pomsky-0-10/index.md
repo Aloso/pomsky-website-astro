@@ -3,6 +3,10 @@ title: 'Pomsky 0.10 released with new tools'
 description: 'See what’s new in Pomsky 0.10, and how to it from JavaScript!'
 excerpt: >
   Just last week, Pomsky celebrated its first birthday! Today, I'm announcing version 0.10, along with a VSCode extension and a JavaScript plugin. This allows you to write regular expressions with Pomsky, and include them as `RegExp` with a bundler like Vite or Webpack.
+
+  ***
+
+  [Continue reading](/blog/pomsky-0-10/)
 date: 2023-03-22T00:00:00
 ---
 
