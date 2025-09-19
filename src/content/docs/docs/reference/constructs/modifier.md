@@ -1,16 +1,6 @@
 ---
 title: 'Modifier'
 description: 'Reference – Change how the expression should be treated'
-excerpt: ''
-date: 2023-10-23T09:31:00+00:00
-lastmod: 2023-10-23T09:31:00+00:00
-draft: false
-images: []
-menu:
-  docs:
-    parent: 'constructs'
-weight: 8201
-toc: true
 ---
 
 Modifiers change how the following expression should be treated.

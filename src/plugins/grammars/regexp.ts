@@ -11,6 +11,8 @@ export default {
     { include: '#repetition' },
     { include: '#repetitionBraces' },
     { include: '#specialEscape' },
+    { include: '#charset' },
+    { include: '#fancyEscapes' },
     { include: '#rest' },
   ],
   repository: {
@@ -25,7 +27,7 @@ export default {
       patterns: [
         {
           name: 'keyword.other.regexp',
-          match: '[\\^$]|\\.|\\\\[bBwWdDsS]|\\\\[pP]\\w',
+          match: '[\\^$]|\\.|\\\\[bBwWdDsS]|\\\\[pP]\\w|\\\\[X\\d]',
         },
         {
           name: 'keyword.other.regexp',
@@ -40,7 +42,7 @@ export default {
     },
     groups: {
       name: 'source.regexp',
-      match: '\\((\\?:)?(?!\\?)|\\)|\\|',
+      match: /\(\?:|\(\?<?[=!]|\(\?P?<\w+>|\(\?>|\(|\)|\|/,
     },
     repetition: {
       name: 'keyword.control.regexp',
@@ -63,7 +65,38 @@ export default {
     },
     specialEscape: {
       name: 'source.regexp',
-      match: '\\\\[.?+*\\^|\\-(){}\\[\\]\\\\]',
+      match: /\\[.?+*\^|\-(){}\[\]\\]/,
+    },
+    charset: {
+      name: 'source.regexp',
+      begin: /\[\^?/,
+      end: /\]/,
+      patterns: [
+        { include: '#comments' },
+        { include: '#codepoints' },
+        {
+          name: 'keyword.other.regexp',
+          match: '\\\\[bBwWdDsS]|\\\\[pP]\\w',
+        },
+        {
+          name: 'keyword.other.regexp',
+          begin: '\\\\[pP]\\{',
+          end: '\\}',
+        },
+        { include: '#specialEscape' },
+        { include: '#rest' },
+      ],
+    },
+    fancyEscapes: {
+      name: 'keyword.other.regexp',
+      begin: /\\[gk]</,
+      end: />/,
+      patterns: [
+        {
+          name: 'constant.numeric.pomsky',
+          match: '[^>]+',
+        },
+      ],
     },
     rest: {
       name: 'string.quoted.single.regexp',

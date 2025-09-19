@@ -50,6 +50,11 @@ code.shiki span {
   color: var(--light);
 }
 
+pre[data-language='regexp'],
+code.shiki.lang-regexp {
+  font-variant-ligatures: no-contextual;
+}
+
 :root[data-theme='dark'] code.shiki span {
   color: var(--dark);
 }

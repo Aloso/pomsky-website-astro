@@ -1,16 +1,6 @@
 ---
 title: 'Variables'
 description: 'Reference – Declaring and using variables'
-excerpt: ''
-date: 2023-10-23T09:31:00+00:00
-lastmod: 2023-10-23T09:31:00+00:00
-draft: false
-images: []
-menu:
-  docs:
-    parent: 'constructs'
-weight: 8201
-toc: true
 ---
 
 Variables can be declared and later used to keep your code DRY. Variables are inlined into the

@@ -1,16 +1,6 @@
 ---
 title: 'Number ranges'
 description: 'Reference – Matching a multi-digit number'
-excerpt: ''
-date: 2023-10-23T09:31:00+00:00
-lastmod: 2023-10-23T09:31:00+00:00
-draft: false
-images: []
-menu:
-  docs:
-    parent: 'constructs'
-weight: 8201
-toc: true
 ---
 
 Number ranges are used to match multi-digit numbers. If you only need to match a single digit, you
@@ -76,14 +66,14 @@ alternations. For example:
 | `range '63'-'137'`#po  | `1(?:[0-2][0-9]&#x7c;3[0-7])&#x7c;6[3-9]&#x7c;[7-9][0-9]`#re |
 | `range '100'-'200'`#po | `1[0-9]{2}&#x7c;20{2}`#re                                    |
 
-````
-
 The generated regex is a DFA, so for every digit there is at most one transition. This means that
 matching is very efficient, since regex engines never need to backtrack.
 
 ### Algorithm
 
-{{< alert icon="ℹ️" text="If this description is missing any information, read the program code to find the details." />}}
+:::tip
+If this description is missing any information, read the program code to find the details.
+:::
 
 We always look only at the first digit of each bound; these digits are called `ax` (from lower
 bound) and `bx` (from upper bound). For simplicity, we assume that the radix is 10 (decimal), but
@@ -95,7 +85,7 @@ a = [4]
 b = [7, 0, 5]
 ax = 4
 bx = 7
-````
+```
 
 By looking at the first digit, we can deduce:
 

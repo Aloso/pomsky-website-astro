@@ -1,16 +1,6 @@
 ---
 title: 'References'
 description: 'Reference – Match the same string as a previously matched capturing group again'
-excerpt: ''
-date: 2023-10-23T09:31:00+00:00
-lastmod: 2023-10-23T09:31:00+00:00
-draft: false
-images: []
-menu:
-  docs:
-    parent: 'constructs'
-weight: 8201
-toc: true
 ---
 
 References allow you to match the same string as a previously matched capturing group again.

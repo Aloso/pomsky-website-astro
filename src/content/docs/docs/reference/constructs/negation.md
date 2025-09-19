@@ -1,16 +1,6 @@
 ---
 title: 'Negation'
 description: 'Reference – Negating what an expression matches'
-excerpt: ''
-date: 2023-10-23T09:31:00+00:00
-lastmod: 2023-10-23T09:31:00+00:00
-draft: false
-images: []
-menu:
-  docs:
-    parent: 'constructs'
-weight: 8201
-toc: true
 ---
 
 Anything that can be compiled to a lookaround, word boundary, or a character set can be negated.

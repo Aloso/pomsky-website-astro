@@ -1,16 +1,6 @@
 ---
 title: 'Tests'
 description: 'Reference – Writing unit tests in Pomsky'
-excerpt: ''
-date: 2023-10-23T09:31:00+00:00
-lastmod: 2023-10-23T09:31:00+00:00
-draft: false
-images: []
-menu:
-  docs:
-    parent: 'constructs'
-weight: 8201
-toc: true
 ---
 
 Tests are written in a `test {}`#po block to unit test the expression by matching it against a list
