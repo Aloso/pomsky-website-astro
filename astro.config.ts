@@ -32,12 +32,6 @@ export default defineConfig({
       plugins: [
         starlightBlog({
           title: 'Pomsky Blog',
-          authors: {
-            ludwig: {
-              name: 'Ludwig Stecher',
-              title: 'Author of Pomsky',
-            },
-          },
           navigation: 'none',
         }),
       ],

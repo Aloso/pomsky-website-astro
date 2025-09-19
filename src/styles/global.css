@@ -61,5 +61,42 @@ code.shiki.lang-regexp {
 
 blockquote {
   border-left: 2px solid #ff5500;
-  font-size: 1.2rem;
+  font-size: 110%;
+}
+
+.big-list {
+  font-size: 120%;
+  margin: 3em 0;
+}
+
+.big-list ul {
+  list-style-type: square;
+  padding-left: 1.5em;
+}
+
+.big-list li p {
+  margin: 0.5em;
+}
+
+.big-list a[href] {
+  position: relative;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.big-list a[href]::after {
+  content: '';
+  border-bottom: 2px solid var(--sl-color-text-accent);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0%;
+  height: 100%;
+  padding-top: 2px;
+  box-sizing: content-box;
+  transition: width 0.2s 0.05s;
+}
+
+.big-list a[href]:hover::after {
+  width: 100%;
 }

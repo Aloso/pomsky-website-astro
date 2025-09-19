@@ -2,7 +2,6 @@
 title: 'Pomsky 0.7 released'
 description: 'I just released Pomsky 0.7 with a new, much faster parser.'
 date: 2022-09-10
-authors: ludwig
 excerpt: >
   I just released Pomsky 0.7 with a new, much faster parser.<br/><br/>
 
