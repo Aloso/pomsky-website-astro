@@ -171,9 +171,9 @@ let hex_digit = digit | ['a'-'f'];
 
 But this comes with a trade-off: Sometimes the produced regex is less efficient—and therefore slower in some regex engines. Optimizations help with this, so you can write readable, DRY code without worrying too much about performance.
 
-In this release, Pomsky gained a few important optimizations: First, character ranges in a set are now merged if they are adjacent or overlap. For example, {{<po>}}['a' 'b'-'d' 'c'-'f']{{</po>}} becomes just `[a-f]`. Secondly, alternations of single characters are merged. For example, {{<po>}}'a' | ['b'-'d'] | ['c'-'f']{{</po>}} also compiles to just `[a-f]`.
+In this release, Pomsky gained a few important optimizations: First, character ranges in a set are now merged if they are adjacent or overlap. For example, `['a' 'b'-'d' 'c'-'f']`#po becomes just `[a-f]`. Secondly, alternations of single characters are merged. For example, `'a' | ['b'-'d'] | ['c'-'f']`#po also compiles to just `[a-f]`.
 
-This is useful in the example above: After variable expansion, {{<po>}}digit | ['a'-'f']{{</po>}} becomes {{<po>}}['0'-'9'] | ['a'-'f']{{</po>}}, which is compiled to a single character class, `[0-9a-f]`.
+This is useful in the example above: After variable expansion, `digit | ['a'-'f']`#po becomes `['0'-'9'] | ['a'-'f']`#po, which is compiled to a single character class, `[0-9a-f]`.
 
 ## Editor improvements
 
@@ -223,7 +223,7 @@ let variable = .*;
 (enable lazy; variable);
 ```
 
-Is the repetition in line 1 lazy or not? In Pomsky 0.11, it was lazy, which is counterintuitive because the {{<po>}}enable lazy;{{</po>}} statement is not in scope where the repetition appears, only where the variable is used.
+Is the repetition in line 1 lazy or not? In Pomsky 0.11, it was lazy, which is counterintuitive because the `enable lazy;`#po statement is not in scope where the repetition appears, only where the variable is used.
 
 Unfortunately, fixing this required a breaking change. We think that the impact will be minimal, but to be sure, please check if you are relying on this behavior anywhere.
 

@@ -83,11 +83,11 @@ However, `Codepoint` won't work in ERE (POSIX-extended regular expressions), whi
 
 Pomsky now does an optimization pass right before code generation. Before, optimizations were intermingled with parsing and code generation, which led to some problems: Parsing wasn't lossless (extra parentheses would get lost), and the code was hard to maintain and iterate on. The new optimization pass solves these problems while significantly improving the generated code in some cases:
 
-- Subsequent repetitions are now merged whenever possible. For example, {{<po>}}('x'{1,9})?{{</po>}} becomes {{<regexp>}}x{0,9}{{</regexp>}}.
-- Duplicated items in a character set are removed. For example, {{<po>}}['hello world']{{</po>}} becomes {{<regexp>}}[helo wrd]{{</regexp>}}.
-- Empty groups like {{<po>}}(() ''){{</po>}} are removed, even when followed by a repetition.
+- Subsequent repetitions are now merged whenever possible. For example, `('x'{1,9})?`#po becomes `x{0,9}`#re.
+- Duplicated items in a character set are removed. For example, `['hello world']`#po becomes `[helo wrd]`#re.
+- Empty groups like `(() '')`#po are removed, even when followed by a repetition.
 
-More optimizations are planned: For example, we want to make it possible to combine alternatives with a common prefix, like {{<po>}}'make' | 'maple' | 'maker'{{</po>}}. Ideally, this would produce the output {{<regexp>}}ma(?:ker??|ple){{</regexp>}}, which is much faster in more mainstream[^1] regex engines that use backtracking instead of a [DFA](https://en.wikipedia.org/wiki/Deterministic_finite_automaton).
+More optimizations are planned: For example, we want to make it possible to combine alternatives with a common prefix, like `'make' | 'maple' | 'maker'`#po. Ideally, this would produce the output `ma(?:ker??|ple)`#re, which is much faster in more mainstream[^1] regex engines that use backtracking instead of a [DFA](https://en.wikipedia.org/wiki/Deterministic_finite_automaton).
 
 ## Testing improvements and bugfixes
 

@@ -16,7 +16,7 @@ Just last week, Pomsky celebrated its first birthday! Today, I'm announcing vers
 
 ## What is Pomsky?
 
-Pomsky is a modern syntax for regular expressions, transpiled to regexes compatible with JavaScript, Java, PCRE, Rust, Ruby, Python, or .NET. It aims to be more readable, portable, and powerful than traditional regexes. The biggest difference is that Pomsky is whitespace-insensitive, and string literals are quoted. For example, the regex {{<regexp>}}\[.+\]{{</regexp>}} could be written as {{<po>}}'[' .+ ']'{{</po>}}. Here's a larger example that shows Pomsky's strengths:
+Pomsky is a modern syntax for regular expressions, transpiled to regexes compatible with JavaScript, Java, PCRE, Rust, Ruby, Python, or .NET. It aims to be more readable, portable, and powerful than traditional regexes. The biggest difference is that Pomsky is whitespace-insensitive, and string literals are quoted. For example, the regex `\[.+\]`#re could be written as `'[' .+ ']'`#po. Here's a larger example that shows Pomsky's strengths:
 
 ```pomsky
 # variables allow code re-use
@@ -30,6 +30,8 @@ let subnetMask = '/' range '0'-'32';
 ```
 
 This is transpiled to the following regex:
+
+<!-- TODO: Figure out why this code snippet breaks the "reading time" metric -->
 
 ```regexp
 (?<ipv4>(?:0|1[0-9]{0,2}|2(?:[0-4][0-9]?|5[0-5]?|[6-9])?|[3-9][0-9]?)(?:\.(?:0|1[0-9]{0,2}|2(?:[0-4][0-9]?|5[0-5]?|[6-9])?|[3-9][0-9]?)){3})(?<mask>/(?:0|[1-2][0-9]?|3[0-2]?|[4-9]))?
@@ -65,7 +67,7 @@ How does it work? The plugin looks for imports with the file extension `.pom` or
 
 ### Disabling Unicode
 
-One annoying thing about regular expressions in JavaScript is that {{<regexp>}}\w{{</regexp>}} and {{<regexp>}}\b{{</regexp>}} do not respect Unicode, even if the `u` flag (short for `unicode`) is set! Pomsky polyfills Unicode support for {{<po>}}[word]{{</po>}}, but not for {{<po>}}%{{</po>}} (a word boundary) for several reasons[^1].
+One annoying thing about regular expressions in JavaScript is that `\w`#re and `\b`#re do not respect Unicode, even if the `u` flag (short for `unicode`) is set! Pomsky polyfills Unicode support for `[word]`#po, but not for `%`#po (a word boundary) for several reasons[^1].
 
 To address this issue, Pomsky now lets you opt out of Unicode support. Now word boundaries are forbidden in the JavaScript flavor, but can be used if you disable Unicode support:
 
@@ -74,7 +76,7 @@ disable unicode;
 % 'Pomsky' %
 ```
 
-This makes sense when you know that your input contains only ASCII characters. It also has the advantage that some shorthands, such as {{<po>}}[word]{{</po>}}, can be optimized better: {{<po>}}[word]{{</po>}} normally matches over 800 Unicode ranges, but when Unicode is disabled, it's just `[a-zA-Z0-9_]`, which is more performant.
+This makes sense when you know that your input contains only ASCII characters. It also has the advantage that some shorthands, such as `[word]`#po, can be optimized better: `[word]`#po normally matches over 800 Unicode ranges, but when Unicode is disabled, it's just `[a-zA-Z0-9_]`, which is more performant.
 
 ### Reserved keywords
 
@@ -109,4 +111,4 @@ If you like Pomsky, consider [sponsoring me](https://github.com/sponsors/Aloso).
 Cheers,\
 Ludwig
 
-[^1]: `[word]` is polyfilled as {{<regexp>}}[\p{Alphabetic}\p{M}\p{Nd}\p{Pc}]{{</regexp>}}. Word boundaries (`%`) aren't polyfilled for two reasons: First, the produced regex would be very large: {{<regexp>}}(?:(?&lt;![\p{Alphabetic}\p{M}\p{Nd}\p{Pc}])(?=[\p{Alphabetic}\p{M}\p{Nd}\p{Pc}])|(?&lt;=[\p{Alphabetic}\p{M}\p{Nd}\p{Pc}])(?![\p{Alphabetic}\p{M}\p{Nd}\p{Pc}])){{</regexp>}} Secondly, the polyfill requires lookbehind, which isn't universally supported. Notably, lookbehind doesn't work in Safari.
+[^1]: `[word]` is polyfilled as `[\p{Alphabetic}\p{M}\p{Nd}\p{Pc}]`#re. Word boundaries (`%`) aren't polyfilled for two reasons: First, the produced regex would be very large: `(?:(?&lt;![\p{Alphabetic}\p{M}\p{Nd}\p{Pc}])(?=[\p{Alphabetic}\p{M}\p{Nd}\p{Pc}])|(?&lt;=[\p{Alphabetic}\p{M}\p{Nd}\p{Pc}])(?![\p{Alphabetic}\p{M}\p{Nd}\p{Pc}]))`#re Secondly, the polyfill requires lookbehind, which isn't universally supported. Notably, lookbehind doesn't work in Safari.

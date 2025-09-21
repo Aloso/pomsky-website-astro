@@ -2,7 +2,6 @@ import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
 import starlightBlog from 'starlight-blog'
 
-import { remarkReadingTime } from './src/plugins/remarkReadingTime.js'
 import { remarkInlineHighlight } from './src/plugins/remarkInlineHighlight.js'
 
 function meta(attrs: Record<string, any>) {
@@ -24,7 +23,7 @@ function googleFonts(...families: string[]) {
 export default defineConfig({
   site: 'https://pomsky-lang.org',
   markdown: {
-    remarkPlugins: [remarkReadingTime, remarkInlineHighlight],
+    remarkPlugins: [remarkInlineHighlight],
     syntaxHighlight: 'shiki',
   },
   integrations: [
@@ -33,6 +32,7 @@ export default defineConfig({
         starlightBlog({
           title: 'Pomsky Blog',
           navigation: 'none',
+          metrics: { readingTime: true },
         }),
       ],
       title: 'Pomsky',
